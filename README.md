@@ -1,9 +1,8 @@
-# tool-rerport-
-# Cyberhunt
+# Recon47
 
-**Cyberhunt** is a modular Python-based automated reconnaissance and vulnerability scanning tool created by **Forhad**. It accepts a domain, subdomain, URL, or IP address, performs attack-surface discovery, crawls endpoints, extracts parameters and JavaScript files, runs safe custom checks, integrates **Nikto** and **Nuclei**, and generates a structured JSON report plus a dark hacker-themed HTML report.
+**Recon47** is a modular Python-based automated reconnaissance and vulnerability scanning tool created by **Forhad**. It accepts a domain, subdomain, URL, or IP address, performs attack-surface discovery, crawls endpoints, extracts parameters and JavaScript files, runs safe custom checks, integrates **Nikto** and **Nuclei**, and generates a structured JSON report plus a dark hacker-themed HTML report.
 
-> ⚠️ **Authorized testing only:** Use Cyberhunt only on systems you own, manage, or have explicit permission to test. Do not use this tool for unauthorized scanning, destructive exploitation, denial-of-service, or privacy-invasive activity.
+> ⚠️ **Authorized testing only:** Use Recon47 only on systems you own, manage, or have explicit permission to test. Do not use this tool for unauthorized scanning, destructive exploitation, denial-of-service, or privacy-invasive activity.
 
 ---
 
@@ -36,8 +35,8 @@
 ## Project Structure
 
 ```text
-Cyberhunt/
-├── Cyberhunt/
+Recon47/
+├── recon47/
 │   ├── cli.py
 │   ├── core/
 │   ├── recon/
@@ -62,8 +61,8 @@ Cyberhunt/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/Cyberhunt.git
-cd Cyberhunt
+git clone https://github.com/YOUR_USERNAME/Recon47.git
+cd Recon47
 ```
 
 ### 2. Create a virtual environment
@@ -84,7 +83,7 @@ Windows PowerShell:
 .venv\Scripts\Activate.ps1
 ```
 
-### 3. Install Cyberhunt
+### 3. Install Recon47
 
 ```bash
 pip install -r requirements.txt
@@ -94,15 +93,15 @@ pip install -e .
 ### 4. Check installation
 
 ```bash
-Cyberhunt --help
-Cyberhunt tools-check
+recon47 --help
+recon47 tools-check
 ```
 
 ---
 
 ## Optional External Tools
 
-Cyberhunt works without these tools, but full assignment functionality requires them.
+Recon47 works without these tools, but full assignment functionality requires them.
 
 ### Nuclei
 
@@ -135,37 +134,37 @@ Add `nikto.pl` to your PATH, or create an alias/symlink named `nikto`.
 ### Quick scan
 
 ```bash
-Cyberhunt scan https://example.com --profile quick --i-understand
+recon47 scan https://example.com --profile quick --i-understand
 ```
 
 ### Balanced scan
 
 ```bash
-Cyberhunt scan https://example.com --profile balanced --i-understand
+recon47 scan https://example.com --profile balanced --i-understand
 ```
 
 ### Local lab scan without Nikto/Nuclei
 
 ```bash
-Cyberhunt scan http://127.0.0.1:8080 --profile local-lab --no-nikto --no-nuclei --i-understand
+recon47 scan http://127.0.0.1:8080 --profile local-lab --no-nikto --no-nuclei --i-understand
 ```
 
 ### Custom crawl depth and max URLs
 
 ```bash
-Cyberhunt scan https://example.com --depth 3 --max-urls 500 --i-understand
+recon47 scan https://example.com --depth 3 --max-urls 500 --i-understand
 ```
 
 ### Custom ports
 
 ```bash
-Cyberhunt scan example.com --ports 80,443,8080,8443 --i-understand
+recon47 scan example.com --ports 80,443,8080,8443 --i-understand
 ```
 
 ### Full port range
 
 ```bash
-Cyberhunt scan example.com --ports full --profile deep --i-understand
+recon47 scan example.com --ports full --profile deep --i-understand
 ```
 
 ---
@@ -183,14 +182,14 @@ Cyberhunt scan example.com --ports full --profile deep --i-understand
 View profiles:
 
 ```bash
-Cyberhunt profiles
+recon47 profiles
 ```
 
 ---
 
 ## Report Output
 
-Cyberhunt creates a timestamped folder under `reports/`:
+Recon47 creates a timestamped folder under `reports/`:
 
 ```text
 reports/example.com_20260517_104500/
@@ -217,13 +216,13 @@ xdg-open reports/example.com_*/report.html
 Build:
 
 ```bash
-docker build -t Cyberhunt .
+docker build -t recon47 .
 ```
 
 Run:
 
 ```bash
-docker run --rm -v $(pwd)/reports:/app/reports Cyberhunt scan https://example.com --profile quick --i-understand
+docker run --rm -v $(pwd)/reports:/app/reports recon47 scan https://example.com --profile quick --i-understand
 ```
 
 ---
@@ -233,9 +232,9 @@ docker run --rm -v $(pwd)/reports:/app/reports Cyberhunt scan https://example.co
 ```bash
 git init
 git add .
-git commit -m "Initial Cyberhunt release"
+git commit -m "Initial Recon47 release"
 git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/Cyberhunt.git
+git remote add origin https://github.com/YOUR_USERNAME/Recon47.git
 git push -u origin main
 ```
 
@@ -243,7 +242,7 @@ git push -u origin main
 
 ## Safety Design
 
-Cyberhunt includes:
+Recon47 includes:
 
 - Authorization confirmation prompt
 - `--i-understand` flag for scripted authorized scans
@@ -260,4 +259,4 @@ Cyberhunt includes:
 
 **Forhad**
 
-Project: Cyberhunt — Automated Reconnaissance & Vulnerability Scanner
+Project: Recon47 — Automated Reconnaissance & Vulnerability Scanner

@@ -1,0 +1,6 @@
+recursive-include recon47/data *.txt
+recursive-include recon47/report/templates *.j2
+recursive-include recon47/report/static *
+include README.md
+include LICENSE
+include requirements.txt

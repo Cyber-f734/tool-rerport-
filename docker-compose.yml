@@ -1,0 +1,7 @@
+services:
+  recon47:
+    build: .
+    image: recon47:latest
+    volumes:
+      - ./reports:/app/reports
+    command: ["scan", "http://127.0.0.1", "--profile", "quick", "--i-understand", "--no-nikto", "--no-nuclei"]
